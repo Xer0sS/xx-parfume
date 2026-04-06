@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XX Parfume — Luxury Fragrances</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#07060a;--dark:#0e0c12;--surface:#141118;--card:#1a1720;
+  --gold:#c9a84c;--gold-l:#e8c97a;--gold-d:#8a6820;--gold-dim:rgba(201,168,76,0.15);
+  --cream:#f5f0e8;--cream-dim:#9a9080;--white:#fff;--red:#c84040;
+  --font-d:'Cormorant Garamond',Georgia,serif;
+  --font-b:'Jost','Helvetica Neue',sans-serif;
+  --ease:cubic-bezier(0.25,0.46,0.45,0.94);
+  --t:0.45s var(--ease);--tf:0.2s ease;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--cream);font-family:var(--font-b);font-weight:300;overflow-x:hidden;cursor:none;}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+button{cursor:pointer;border:none;background:none;font-family:inherit;}
+input,select,textarea{font-family:var(--font-b);}
+
+/* CURSOR */
+.cur{width:8px;height:8px;background:var(--gold);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:10000;transform:translate(-50%,-50%);transition:width .25s,height .25s;}
+.cur-f{width:32px;height:32px;border:1px solid rgba(201,168,76,.5);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--dark);}
+::-webkit-scrollbar-thumb{background:var(--gold-d);}
+
+/* LOADER */
+#loader{position:fixed;inset:0;background:var(--black);z-index:9990;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:28px;transition:opacity .9s ease,visibility .9s ease;}
+#loader.gone{opacity:0;visibility:hidden;}
+.ld-logo{font-family:var(--font-d);font-size:2.8rem;font-weight:300;letter-spacing:.35em;color:var(--cream);}
+.ld-logo b{color:var(--gold);font-weight:300;}
+.ld-bar{width:220px;height:1px;background:rgba(255,255,255,.08);overflow:hidden;position:relative;}
+.ld-bar::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,var(--gold),transparent);animation:ldbar 1.6s ease forwards;}
+@keyframes ldbar{0%{left:-100%;}100%{left:200%;}}
+.ld-pct{font-size:.6rem;letter-spacing:.35em;text-transform:uppercase;color:var(--cream-dim);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 60px;height:76px;display:flex;align-items:center;justify-content:space-between;transition:background .5s,backdrop-filter .5s;}
+nav.s{background:rgba(7,6,10,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--gold-dim);}
+.nav-logo{font-family:var(--font-d);font-size:1.5rem;font-weight:400;letter-spacing:.2em;cursor:pointer;}
+.nav-logo b{color:var(--gold);font-weight:400;}
+.nav-links{display:flex;gap:44px;list-style:none;}
+.nav-links a{font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cream-dim);position:relative;transition:color var(--tf);}
+.nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:var(--gold);transition:width var(--t);}
+.nav-links a:hover{color:var(--gold);}
+.nav-links a:hover::after{width:100%;}
+.nav-r{display:flex;align-items:center;gap:20px;}
+.cart-btn{display:flex;align-items:center;gap:9px;font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cream);cursor:pointer;transition:color var(--tf);}
+.cart-btn:hover{color:var(--gold);}
+.cart-cnt{background:var(--gold);color:var(--black);font-size:.6rem;font-weight:500;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.cart-cnt.bump{animation:bump .35s ease;}
+@keyframes bump{0%,100%{transform:scale(1);}50%{transform:scale(1.5);}}
+
+/* PAGES */
+.page{display:none;}
+.page.active{display:block;}
+
+/* ---- HERO ---- */
+#hero{height:100vh;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&w=1800&q=80') center/cover;animation:hzoom 14s ease-out forwards;}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(160deg,rgba(7,6,10,.2) 0%,rgba(7,6,10,.6) 60%,rgba(7,6,10,.95) 100%);}
+@keyframes hzoom{from{transform:scale(1.12);}to{transform:scale(1);}}
+.hero-c{position:relative;z-index:2;text-align:center;max-width:880px;padding:0 40px;}
+.hero-eye{font-size:.6rem;letter-spacing:.45em;text-transform:uppercase;color:var(--gold);margin-bottom:22px;opacity:0;animation:fu .8s .4s forwards;}
+.hero-h{font-family:var(--font-d);font-size:clamp(3.2rem,7.5vw,6.8rem);font-weight:300;line-height:1.03;color:var(--cream);margin-bottom:28px;opacity:0;animation:fu .9s .75s forwards;}
+.hero-h em{font-style:italic;background:linear-gradient(135deg,var(--gold-l),var(--gold),var(--gold-d));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{font-size:.82rem;letter-spacing:.12em;color:var(--cream-dim);margin-bottom:48px;opacity:0;animation:fu .8s 1.1s forwards;}
+.hero-cta{display:inline-flex;align-items:center;gap:12px;padding:15px 38px;border:1px solid var(--gold);font-size:.65rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);transition:background var(--t),color var(--t);opacity:0;animation:fu .8s 1.4s forwards;cursor:pointer;}
+.hero-cta:hover{background:var(--gold);color:var(--black);}
+.hero-cta .arr{transition:transform var(--t);}
+.hero-cta:hover .arr{transform:translateX(6px);}
+.hero-scroll{position:absolute;bottom:38px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fu .8s 2s forwards;}
+.hero-scroll span{font-size:.55rem;letter-spacing:.35em;text-transform:uppercase;color:var(--cream-dim);}
+.scline{width:1px;height:44px;background:var(--gold);animation:scpulse 2.2s ease-in-out infinite;}
+@keyframes scpulse{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}50.01%{transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
+@keyframes fu{from{opacity:0;transform:translateY(32px);}to{opacity:1;transform:translateY(0);}}
+
+/* MARQUEE */
+.marquee{background:var(--gold);padding:13px 0;overflow:hidden;white-space:nowrap;}
+.mtrack{display:inline-flex;animation:mq 22s linear infinite;}
+.mtrack span{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--black);padding:0 38px;}
+.mtrack .dot{color:rgba(0,0,0,.35);}
+@keyframes mq{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* SECTION HEADER */
+.sh{text-align:center;margin-bottom:72px;}
+.sh-eye{font-size:.58rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;display:block;}
+.sh-t{font-family:var(--font-d);font-size:clamp(2.3rem,5vw,3.8rem);font-weight:300;color:var(--cream);line-height:1.1;}
+.sh-t em{font-style:italic;color:var(--gold-l);}
+.sh-div{width:56px;height:1px;background:var(--gold);margin:22px auto 0;}
+
+/* PRODUCTS GRID */
+#products{padding:120px 60px;background:var(--dark);}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;max-width:1400px;margin:0 auto;}
+.pcard{background:var(--card);position:relative;overflow:hidden;}
+.pimg-w{position:relative;aspect-ratio:3/4;overflow:hidden;}
+.pimg-w img{width:100%;height:100%;object-fit:cover;transition:transform .85s var(--ease),opacity .5s ease;}
+.pimg-w .img-b{position:absolute;inset:0;opacity:0;}
+.pcard:hover .pimg-w .img-f{opacity:0;}
+.pcard:hover .pimg-w .img-b{opacity:1;}
+.pcard:hover .pimg-w img{transform:scale(1.06);}
+.poverlay{position:absolute;bottom:0;left:0;right:0;padding:18px;background:linear-gradient(to top,rgba(7,6,10,.92),transparent);transform:translateY(12px);opacity:0;transition:all .42s ease;}
+.pcard:hover .poverlay{opacity:1;transform:translateY(0);}
+.qadd{width:100%;padding:13px;background:var(--gold);color:var(--black);font-family:var(--font-b);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;transition:background var(--tf);}
+.qadd:hover{background:var(--gold-l);}
+.pinfo{padding:22px 24px;border-top:1px solid var(--gold-dim);}
+.pname{font-family:var(--font-d);font-size:1.38rem;font-weight:400;color:var(--cream);margin-bottom:4px;}
+.psub{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cream-dim);margin-bottom:14px;}
+.pprice{font-size:.82rem;letter-spacing:.08em;color:var(--gold);}
+.pnotes{font-size:.68rem;color:var(--cream-dim);margin-top:7px;line-height:1.65;}
+.badge{position:absolute;top:16px;right:16px;z-index:3;background:var(--gold);color:var(--black);font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;padding:5px 10px;font-weight:500;}
+
+/* FEATURED SPLIT */
+#feat{display:grid;grid-template-columns:1fr 1fr;height:68vh;min-height:480px;}
+.fpanel{position:relative;overflow:hidden;}
+.fpanel img{width:100%;height:100%;object-fit:cover;transition:transform .85s var(--ease);}
+.fpanel:hover img{transform:scale(1.06);}
+.fpanel::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 30%,rgba(7,6,10,.82) 100%);}
+.ftext{position:absolute;bottom:40px;left:40px;right:40px;z-index:2;}
+.ftag{font-size:.58rem;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;display:block;}
+.fname{font-family:var(--font-d);font-size:2.4rem;font-weight:300;color:var(--cream);margin-bottom:20px;line-height:1.15;}
+.flink{display:inline-flex;align-items:center;gap:8px;font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;color:var(--cream-dim);border-bottom:1px solid rgba(201,168,76,.35);padding-bottom:3px;transition:color var(--tf),border-color var(--tf);}
+.flink:hover{color:var(--gold);border-color:var(--gold);}
+
+/* PHILOSOPHY */
+#phil{padding:120px 60px;background:var(--black);display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center;max-width:1400px;margin:0 auto;}
+.phil-t .eye{font-size:.58rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-bottom:22px;display:block;}
+.phil-t h2{font-family:var(--font-d);font-size:clamp(1.9rem,3.8vw,3.2rem);font-weight:300;line-height:1.22;color:var(--cream);margin-bottom:30px;}
+.phil-t h2 em{font-style:italic;color:var(--gold-l);}
+.phil-t p{font-size:.82rem;line-height:1.95;color:var(--cream-dim);margin-bottom:16px;}
+.phil-i{position:relative;}
+.phil-i img{width:100%;aspect-ratio:4/5;object-fit:cover;}
+.phil-i::before{content:'';position:absolute;top:-18px;left:-18px;right:18px;bottom:18px;border:1px solid var(--gold-dim);z-index:-1;}
+.phil-i::after{content:'';position:absolute;top:18px;left:18px;right:-18px;bottom:-18px;border:1px solid rgba(201,168,76,.06);z-index:-1;}
+
+/* NEWSLETTER */
+#nl{padding:100px 60px;background:var(--surface);text-align:center;}
+.nl-in{max-width:480px;margin:0 auto;}
+#nl h2{font-family:var(--font-d);font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:300;color:var(--cream);margin-bottom:12px;}
+#nl p{font-size:.78rem;color:var(--cream-dim);margin-bottom:36px;letter-spacing:.04em;}
+.nl-form{display:flex;border:1px solid rgba(201,168,76,.25);}
+.nl-form input{flex:1;background:transparent;border:none;padding:15px 18px;color:var(--cream);font-size:.78rem;letter-spacing:.04em;outline:none;}
+.nl-form input::placeholder{color:var(--cream-dim);}
+.nl-form button{padding:15px 26px;background:var(--gold);color:var(--black);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;transition:background var(--tf);}
+.nl-form button:hover{background:var(--gold-l);}
+
+/* FOOTER */
+footer{background:var(--dark);padding:80px 60px 40px;border-top:1px solid var(--gold-dim);}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px;}
+.fb-logo{font-family:var(--font-d);font-size:1.7rem;font-weight:300;letter-spacing:.12em;color:var(--cream);margin-bottom:18px;}
+.fb-logo b{color:var(--gold);font-weight:300;}
+.fb p{font-size:.78rem;line-height:1.85;color:var(--cream-dim);margin-bottom:24px;}
+.fsoc{display:flex;gap:14px;}
+.fsoc-a{width:34px;height:34px;border:1px solid rgba(201,168,76,.25);display:flex;align-items:center;justify-content:center;font-size:.72rem;color:var(--cream-dim);transition:all var(--tf);}
+.fsoc-a:hover{border-color:var(--gold);color:var(--gold);}
+.fc h4{font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--cream);margin-bottom:22px;}
+.fc ul{list-style:none;}
+.fc ul li{margin-bottom:11px;}
+.fc ul li a{font-size:.78rem;color:var(--cream-dim);transition:color var(--tf);}
+.fc ul li a:hover{color:var(--gold);}
+.fbot{border-top:1px solid rgba(255,255,255,.05);padding-top:28px;display:flex;justify-content:space-between;align-items:center;}
+.fbot p{font-size:.68rem;color:var(--cream-dim);letter-spacing:.04em;}
+
+/* CART OVERLAY */
+.cart-ov{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:2000;opacity:0;visibility:hidden;transition:opacity var(--t),visibility var(--t);}
+.cart-ov.open{opacity:1;visibility:visible;}
+.cart-sb{position:absolute;top:0;right:0;width:400px;height:100%;background:var(--surface);border-left:1px solid var(--gold-dim);display:flex;flex-direction:column;transform:translateX(100%);transition:transform var(--t);}
+.cart-ov.open .cart-sb{transform:translateX(0);}
+.cart-hd{padding:28px 30px;border-bottom:1px solid rgba(255,255,255,.05);display:flex;justify-content:space-between;align-items:center;}
+.cart-hd h3{font-family:var(--font-d);font-size:1.35rem;font-weight:300;letter-spacing:.05em;}
+.clos{font-size:1.1rem;color:var(--cream-dim);transition:color var(--tf),transform var(--tf);}
+.clos:hover{color:var(--gold);transform:rotate(90deg);}
+.cart-its{flex:1;overflow-y:auto;padding:20px 30px;}
+.cempty{text-align:center;padding:60px 20px;}
+.cempty p{font-size:.82rem;color:var(--cream-dim);margin-bottom:22px;}
+.citem{display:grid;grid-template-columns:68px 1fr auto;gap:14px;align-items:start;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.05);}
+.citem img{width:68px;height:85px;object-fit:cover;}
+.cin-name{font-family:var(--font-d);font-size:.98rem;color:var(--cream);margin-bottom:3px;}
+.cin-sz{font-size:.62rem;letter-spacing:.1em;color:var(--cream-dim);margin-bottom:10px;}
+.cin-qty{display:flex;align-items:center;gap:11px;}
+.qbtn{width:22px;height:22px;border:1px solid rgba(201,168,76,.3);color:var(--cream-dim);font-size:.82rem;display:flex;align-items:center;justify-content:center;transition:all var(--tf);}
+.qbtn:hover{border-color:var(--gold);color:var(--gold);}
+.qnum{font-size:.78rem;color:var(--cream);min-width:18px;text-align:center;}
+.rit{font-size:.6rem;color:var(--cream-dim);text-decoration:underline;display:block;margin-top:8px;transition:color var(--tf);}
+.rit:hover{color:var(--red);}
+.cip{font-size:.82rem;color:var(--gold);white-space:nowrap;}
+.cart-ft{padding:22px 30px;border-top:1px solid rgba(255,255,255,.05);}
+.csubt{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+.csubt span:first-child{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cream-dim);}
+.csubt span:last-child{font-family:var(--font-d);font-size:1.28rem;}
+.chk-btn{width:100%;padding:17px;background:var(--gold);color:var(--black);font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;font-weight:500;transition:background var(--tf),transform var(--tf);}
+.chk-btn:hover{background:var(--gold-l);transform:translateY(-1px);}
+.chk-btn:disabled{opacity:.4;cursor:not-allowed;transform:none;}
+
+/* CHECKOUT */
+#cko-pg{min-height:100vh;padding:110px 60px 80px;background:var(--black);}
+.cko-cont{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 380px;gap:60px;align-items:start;}
+.cko-fs h2{font-family:var(--font-d);font-size:2.4rem;font-weight:300;margin-bottom:6px;}
+.cko-fs .csub{font-size:.72rem;letter-spacing:.08em;color:var(--cream-dim);margin-bottom:44px;}
+.fstep{margin-bottom:44px;}
+.sth{display:flex;align-items:center;gap:12px;margin-bottom:26px;}
+.stnum{width:27px;height:27px;border:1px solid var(--gold);color:var(--gold);font-size:.68rem;display:flex;align-items:center;justify-content:center;}
+.stlb{font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;color:var(--cream);}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.frow.full{grid-template-columns:1fr;}
+.fg2{display:flex;flex-direction:column;gap:7px;margin-bottom:14px;}
+.fg2 label{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cream-dim);}
+.fg2 input,.fg2 select,.fg2 textarea{background:var(--surface);border:1px solid var(--gold-dim);padding:13px 15px;color:var(--cream);font-size:.82rem;outline:none;transition:border-color var(--tf);}
+.fg2 input:focus,.fg2 select:focus,.fg2 textarea:focus{border-color:var(--gold);}
+.fg2 select option{background:var(--dark);}
+.fg2 textarea{resize:vertical;}
+
+/* Payment Methods */
+.pmths{display:flex;flex-direction:column;gap:11px;margin-bottom:28px;}
+.popt{border:1px solid var(--gold-dim);padding:18px 20px;cursor:pointer;transition:border-color var(--tf),background var(--tf);display:flex;align-items:center;gap:15px;}
+.popt:hover{border-color:rgba(201,168,76,.4);}
+.popt.sel{border-color:var(--gold);background:rgba(201,168,76,.04);}
+.prad{width:17px;height:17px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.popt.sel .prad::after{content:'';width:7px;height:7px;background:var(--gold);border-radius:50%;}
+.plb{flex:1;}
+.plb strong{display:block;font-size:.82rem;color:var(--cream);font-weight:400;margin-bottom:3px;}
+.plb span{font-size:.68rem;color:var(--cream-dim);}
+.pico{font-size:1.35rem;}
+.pdbox{background:var(--surface);border:1px solid rgba(201,168,76,.18);padding:22px;margin-bottom:28px;display:none;}
+.pdbox.vis{display:block;}
+.pdbox h4{font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--gold-dim);}
+.pdrow{display:flex;justify-content:space-between;margin-bottom:9px;}
+.pdrow span:first-child{font-size:.72rem;color:var(--cream-dim);}
+.pdrow span:last-child{font-size:.72rem;color:var(--cream);font-weight:400;}
+.pdrow .amt{font-size:.88rem;color:var(--gold);font-weight:500;}
+.pdnote{font-size:.7rem;color:var(--cream-dim);line-height:1.65;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.05);}
+.por-btn{width:100%;padding:19px;background:var(--gold);color:var(--black);font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;font-weight:500;transition:background var(--tf),transform var(--tf);position:relative;overflow:hidden;}
+.por-btn::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.12);transform:scaleX(0);transform-origin:left;transition:transform .4s ease;}
+.por-btn:hover::after{transform:scaleX(1);}
+.por-btn:hover{background:var(--gold-l);}
+
+/* Order Summary */
+.osum{background:var(--surface);border:1px solid var(--gold-dim);padding:30px;position:sticky;top:96px;}
+.osum h3{font-family:var(--font-d);font-size:1.35rem;font-weight:300;color:var(--cream);margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.05);}
+.sitem{display:flex;gap:13px;align-items:start;margin-bottom:18px;}
+.sitem img{width:58px;height:72px;object-fit:cover;flex-shrink:0;}
+.sin-name{font-family:var(--font-d);font-size:.92rem;color:var(--cream);margin-bottom:3px;}
+.sin-sz{font-size:.62rem;color:var(--cream-dim);letter-spacing:.05em;margin-bottom:3px;}
+.sin-p{font-size:.78rem;color:var(--gold);}
+.stots{border-top:1px solid rgba(255,255,255,.05);padding-top:18px;margin-top:6px;}
+.srow{display:flex;justify-content:space-between;margin-bottom:9px;}
+.srow span{font-size:.72rem;color:var(--cream-dim);}
+.srow.tot span{font-size:.98rem;color:var(--cream);}
+.srow.tot span:last-child{color:var(--gold);}
+
+/* CONFIRMATION */
+#conf-pg{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:120px 40px;background:var(--black);text-align:center;}
+.conf-in{max-width:620px;}
+.conf-ic{width:76px;height:76px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 30px;font-size:1.9rem;color:var(--gold);animation:cpop .55s ease;}
+@keyframes cpop{0%{transform:scale(0);opacity:0;}70%{transform:scale(1.15);}100%{transform:scale(1);opacity:1;}}
+.conf-in h1{font-family:var(--font-d);font-size:clamp(1.9rem,5vw,3.3rem);font-weight:300;color:var(--cream);margin-bottom:14px;}
+.conf-in h1 em{font-style:italic;color:var(--gold-l);}
+.conf-ref{font-size:.68rem;letter-spacing:.32em;color:var(--gold);margin-bottom:22px;display:block;}
+.conf-in > p{font-size:.82rem;line-height:1.85;color:var(--cream-dim);margin-bottom:14px;}
+.paw{background:var(--surface);border:1px solid rgba(201,168,76,.2);padding:28px;margin:28px 0;text-align:left;}
+.paw h3{font-family:var(--font-d);font-size:1.25rem;color:var(--cream);margin-bottom:18px;font-weight:300;}
+.cpaid-btn{width:100%;padding:15px;border:1px solid var(--gold);color:var(--gold);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;margin-top:22px;transition:all var(--tf);}
+.cpaid-btn:hover{background:var(--gold);color:var(--black);}
+.cpaid-btn:disabled{opacity:.5;cursor:not-allowed;}
+.bh-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 30px;border:1px solid rgba(201,168,76,.28);font-size:.63rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cream-dim);transition:all var(--tf);cursor:pointer;margin-top:14px;}
+.bh-btn:hover{border-color:var(--gold);color:var(--gold);}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;right:28px;background:var(--card);border:1px solid rgba(201,168,76,.25);border-left:3px solid var(--gold);padding:14px 18px;z-index:9000;min-width:250px;transform:translateY(100px);opacity:0;transition:all .42s var(--ease);}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast-t{font-size:.72rem;font-weight:500;color:var(--cream);margin-bottom:3px;}
+.toast-m{font-size:.68rem;color:var(--cream-dim);}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(38px);transition:opacity .85s ease,transform .85s ease;}
+.rv.vis{opacity:1;transform:translateY(0);}
+.rv2{opacity:0;transform:translateY(38px);transition:opacity .85s .15s ease,transform .85s .15s ease;}
+.rv2.vis{opacity:1;transform:translateY(0);}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  nav{padding:0 30px;}
+  #products{padding:80px 30px;}
+  .pgrid{grid-template-columns:repeat(2,1fr);}
+  #feat{grid-template-columns:1fr;height:auto;}
+  .fpanel{height:50vh;}
+  .cko-cont{grid-template-columns:1fr;}
+  .osum{position:static;}
+  .fg{grid-template-columns:1fr 1fr;gap:40px;}
+}
+@media(max-width:760px){
+  nav{padding:0 18px;}
+  .nav-links{display:none;}
+  #products{padding:60px 18px;}
+  .pgrid{grid-template-columns:1fr;}
+  #nl{padding:60px 18px;}
+  footer{padding:60px 18px 30px;}
+  .fg{grid-template-columns:1fr;gap:36px;}
+  #cko-pg{padding:96px 18px 60px;}
+  .frow{grid-template-columns:1fr;}
+  .cart-sb{width:100%;}
+  body{cursor:auto;}
+  .cur,.cur-f{display:none;}
+  #phil{grid-template-columns:1fr;padding:70px 20px;gap:50px;}
+  .fbot{flex-direction:column;gap:10px;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cur" id="cur"></div>
+<div class="cur-f" id="curf"></div>
+
+<!-- Loader -->
+<div id="loader">
+  <div class="ld-logo">XX <b>PARFUME</b></div>
+  <div class="ld-bar"></div>
+  <div class="ld-pct" id="ldpct">crafting your experience</div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <div class="toast-t" id="toast-t"></div>
+  <div class="toast-m" id="toast-m"></div>
+</div>
+
+<!-- Cart Overlay -->
+<div class="cart-ov" id="cartOv" onclick="cartOvClick(event)">
+  <div class="cart-sb">
+    <div class="cart-hd">
+      <h3>Your Selection</h3>
+      <button class="clos" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-its" id="cartIts"></div>
+    <div class="cart-ft">
+      <div class="csubt">
+        <span>Subtotal</span>
+        <span id="cartTot">€0.00</span>
+      </div>
+      <button class="chk-btn" onclick="goCheckout()" id="chkBtn">Proceed to Checkout →</button>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo" onclick="nav2('home')">XX <b>PARFUME</b></div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="nav2('home');return false;">Home</a></li>
+    <li><a href="#" onclick="nav2('shop');return false;">Shop All</a></li>
+    <li><a href="#" onclick="navSec('phil');return false;">Our Story</a></li>
+    <li><a href="#" onclick="navSec('contact');return false;">Contact</a></li>
+  </ul>
+  <div class="nav-r">
+    <div class="cart-btn" onclick="openCart()">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      Bag <div class="cart-cnt" id="cartCnt">0</div>
+    </div>
+  </div>
+</nav>
+
+<!-- ================ HOME PAGE ================ -->
+<div class="page active" id="page-home">
+
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-c">
+      <p class="hero-eye">— Luxury Fragrances — Crafted for the Bold</p>
+      <h1 class="hero-h">Where <em>Scent</em><br>Becomes Memory</h1>
+      <p class="hero-sub">Artisanal perfumes for those who dare to be unforgettable</p>
+      <a class="hero-cta" href="#" onclick="nav2('shop');return false;">
+        Explore Collection <span class="arr">→</span>
+      </a>
+    </div>
+    <div class="hero-scroll"><span>Scroll</span><div class="scline"></div></div>
+  </section>
+
+  <div class="marquee">
+    <div class="mtrack">
+      <span>Luxury Fragrance</span><span class="dot">✦</span><span>Artisan Craft</span><span class="dot">✦</span><span>Rare Ingredients</span><span class="dot">✦</span><span>Worldwide Shipping</span><span class="dot">✦</span><span>30 Day Returns</span><span class="dot">✦</span><span>Free Samples</span><span class="dot">✦</span>
+      <span>Luxury Fragrance</span><span class="dot">✦</span><span>Artisan Craft</span><span class="dot">✦</span><span>Rare Ingredients</span><span class="dot">✦</span><span>Worldwide Shipping</span><span class="dot">✦</span><span>30 Day Returns</span><span class="dot">✦</span><span>Free Samples</span><span class="dot">✦</span>
+      <span>Luxury Fragrance</span><span class="dot">✦</span><span>Artisan Craft</span><span class="dot">✦</span><span>Rare Ingredients</span><span class="dot">✦</span><span>Worldwide Shipping</span><span class="dot">✦</span><span>30 Day Returns</span><span class="dot">✦</span><span>Free Samples</span><span class="dot">✦</span>
+    </div>
+  </div>
+
+  <section id="products">
+    <div class="sh rv"><span class="sh-eye">Our Creations</span><h2 class="sh-t">Discover <em>Aromas</em> of XX Parfume</h2><div class="sh-div"></div></div>
+    <div class="pgrid" id="pgrid"></div>
+  </section>
+
+  <section id="feat">
+    <div class="fpanel">
+      <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?auto=format&w=900&q=80" alt="Passion">
+      <div class="ftext">
+        <span class="ftag">Signature Collection</span>
+        <div class="fname">The Art of<br>Seduction</div>
+        <a class="flink" href="#" onclick="nav2('shop');return false;">Discover More →</a>
+      </div>
+    </div>
+    <div class="fpanel">
+      <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&w=900&q=80" alt="Elegance">
+      <div class="ftext">
+        <span class="ftag">Limited Edition</span>
+        <div class="fname">Notes of<br>Eternity</div>
+        <a class="flink" href="#" onclick="nav2('shop');return false;">View Collection →</a>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--black);padding:0 60px;">
+    <div id="phil">
+      <div class="phil-t rv">
+        <span class="eye">Our Philosophy</span>
+        <h2>Where notes <em>harmonize</em> and clash to form an enchanting blend</h2>
+        <p>XX Parfume was born from a singular obsession: to create fragrances that don't merely smell beautiful, but tell stories. Each bottle holds a narrative — of places visited, emotions felt, moments crystallized in time.</p>
+        <p>We source the rarest ingredients from across the globe — Bulgarian rose absolutes, Laotian oud, Moroccan jasmine — and entrust them to master perfumers who treat their craft as high art.</p>
+        <a class="hero-cta" href="#" onclick="nav2('shop');return false;" style="display:inline-flex;margin-top:18px;">
+          Shop All Fragrances <span class="arr">→</span>
+        </a>
+      </div>
+      <div class="phil-i rv2">
+        <img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&w=700&q=80" alt="Craftsmanship">
+      </div>
+    </div>
+  </section>
+
+  <section id="nl">
+    <div class="nl-in rv">
+      <span class="sh-eye">Stay Connected</span>
+      <h2>Exclusive Offers,<br>Straight to You</h2>
+      <p>Join our inner circle for early access, private sales, and fragrance stories.</p>
+      <div class="nl-form">
+        <input type="email" placeholder="Your email address" id="nlEmail">
+        <button onclick="subNl()">Subscribe</button>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="fg">
+      <div class="fb">
+        <div class="fb-logo">XX <b>PARFUME</b></div>
+        <p>The art of luxury fragrance, distilled into every drop. We believe a scent is more than perfume — it is an identity.</p>
+        <div class="fsoc">
+          <a class="fsoc-a" href="#">ig</a>
+          <a class="fsoc-a" href="#">fb</a>
+          <a class="fsoc-a" href="#">tw</a>
+          <a class="fsoc-a" href="#">yt</a>
+        </div>
+      </div>
+      <div class="fc">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#" onclick="nav2('shop');return false;">Shop All</a></li>
+          <li><a href="#">Brand Story</a></li>
+          <li><a href="#">Discovery Set</a></li>
+          <li><a href="#">Travel Sizes</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h4>Policies</h4>
+        <ul>
+          <li><a href="#">Shipping & Returns</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:support@xxparfume.com">support@xxparfume.com</a></li>
+          <li><a href="#">Mon – Fri, 9am – 6pm CET</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbot">
+      <p>© 2024 XX Parfume. All rights reserved.</p>
+      <p>Crafted with passion. Delivered with care.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ================ SHOP PAGE ================ -->
+<div class="page" id="page-shop">
+  <div style="min-height:100vh;padding:116px 60px 80px;background:var(--black);">
+    <div style="max-width:1400px;margin:0 auto;">
+      <div class="sh"><span class="sh-eye">Complete Collection</span><h2 class="sh-t">All <em>Fragrances</em></h2><div class="sh-div"></div></div>
+      <div class="pgrid" id="sgrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================ CHECKOUT PAGE ================ -->
+<div class="page" id="page-checkout">
+  <div id="cko-pg">
+    <div class="cko-cont">
+      <div class="cko-fs">
+        <h2>Complete Your Order</h2>
+        <p class="csub">Fill in your details to receive your fragrances</p>
+
+        <div class="fstep">
+          <div class="sth"><div class="stnum">1</div><span class="stlb">Contact Information</span></div>
+          <div class="frow">
+            <div class="fg2"><label>First Name *</label><input type="text" id="fn" placeholder="Jean"></div>
+            <div class="fg2"><label>Last Name *</label><input type="text" id="ln" placeholder="Dupont"></div>
+          </div>
+          <div class="fg2"><label>Email Address *</label><input type="email" id="em" placeholder="your@email.com"></div>
+          <div class="fg2"><label>Phone Number</label><input type="tel" id="ph" placeholder="+49 123 456 7890"></div>
+        </div>
+
+        <div class="fstep">
+          <div class="sth"><div class="stnum">2</div><span class="stlb">Shipping Address</span></div>
+          <div class="fg2"><label>Street Address *</label><input type="text" id="adr" placeholder="123 Main Street"></div>
+          <div class="frow">
+            <div class="fg2"><label>City *</label><input type="text" id="cty" placeholder="Berlin"></div>
+            <div class="fg2"><label>Postal Code *</label><input type="text" id="pst" placeholder="10115"></div>
+          </div>
+          <div class="fg2">
+            <label>Country *</label>
+            <select id="cnt">
+              <option value="">Select Country</option>
+              <option>Germany</option><option>Austria</option><option>Switzerland</option>
+              <option>France</option><option>United Kingdom</option><option>Netherlands</option>
+              <option>Belgium</option><option>Italy</option><option>Spain</option>
+              <option>Poland</option><option>Sweden</option><option>Denmark</option>
+              <option>Norway</option><option>Finland</option><option>Romania</option>
+              <option>United States</option><option>Canada</option><option>Australia</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="fg2"><label>Order Notes (optional)</label><textarea id="nts" rows="3" placeholder="Special instructions..."></textarea></div>
+        </div>
+
+        <div class="fstep">
+          <div class="sth"><div class="stnum">3</div><span class="stlb">Payment Method</span></div>
+          <div class="pmths">
+            <div class="popt sel" onclick="selPay('paypal')" id="popt-paypal">
+              <div class="prad"></div>
+              <div class="plb"><strong>PayPal</strong><span>Fast, secure payment via PayPal</span></div>
+              <div class="pico">🅿️</div>
+            </div>
+            <div class="popt" onclick="selPay('bank')" id="popt-bank">
+              <div class="prad"></div>
+              <div class="plb"><strong>Bank Transfer (SEPA)</strong><span>Direct bank transfer</span></div>
+              <div class="pico">🏦</div>
+            </div>
+          </div>
+          <div class="pdbox vis" id="ppbox">
+            <h4>PayPal Payment Details</h4>
+            <div class="pdrow"><span>Send to:</span><span><strong>sasukexeros@gmail.com</strong></span></div>
+            <div class="pdrow"><span>Amount:</span><span class="amt" id="ppamt">€0.00</span></div>
+            <p class="pdnote">⚠️ Please send the exact amount and include your <strong>Order Reference</strong> in the PayPal payment note. Your reference will appear after placing the order.</p>
+          </div>
+          <div class="pdbox" id="bkbox">
+            <h4>Bank Transfer Details</h4>
+            <div class="pdrow"><span>Account Holder:</span><span>Catalin Dan</span></div>
+            <div class="pdrow"><span>IBAN:</span><span><strong>DE34 4234 2356 1434</strong></span></div>
+            <div class="pdrow"><span>Amount:</span><span class="amt" id="bkamt">€0.00</span></div>
+            <p class="pdnote">⚠️ Include your <strong>Order Reference</strong> as the payment reference. SEPA transfers typically take 1–2 business days.</p>
+          </div>
+        </div>
+
+        <button class="por-btn" onclick="placeOrder()">Place Order → Get Payment Details</button>
+        <p style="font-size:.62rem;color:var(--cream-dim);text-align:center;margin-top:14px;letter-spacing:.04em;">🔒 Your information is secure and encrypted.</p>
+      </div>
+
+      <div class="osum">
+        <h3>Order Summary</h3>
+        <div id="osum-its"></div>
+        <div class="stots">
+          <div class="srow"><span>Subtotal</span><span id="osubt">€0.00</span></div>
+          <div class="srow"><span>Shipping</span><span>Free</span></div>
+          <div class="srow tot"><span><strong>Total</strong></span><span id="ototl">€0.00</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================ CONFIRMATION PAGE ================ -->
+<div class="page" id="page-confirmation">
+  <div id="conf-pg">
+    <div class="conf-in">
+      <div class="conf-ic">✓</div>
+      <h1>Order <em>Received</em></h1>
+      <span class="conf-ref" id="confRef">Reference: XX-000000</span>
+      <p>Thank you for your order. Your fragrances are being prepared with the utmost care. Please complete payment using the details below.</p>
+      <div class="paw">
+        <h3 id="cpTitle">Payment Instructions</h3>
+        <div id="cpBody"></div>
+        <button class="cpaid-btn" onclick="confirmPaid()" id="cpBtn">✓ I Have Sent My Payment</button>
+      </div>
+      <p style="font-size:.75rem;color:var(--cream-dim);">📧 A confirmation has been sent to <strong id="confEmail"></strong>.<br>We will process your order within 24h of receiving payment.</p>
+      <button class="bh-btn" onclick="nav2('home')">← Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ====================================================
+// CONFIG
+// ====================================================
+const C = {
+  HOOK: 'https://discord.com/api/webhooks/1423707682644164638/ersplTcXk4BDWcT2QauwWLqFZ0nQoj4YXe1f5ToJ4E6fsfnqo7O8gm9dYRsVE-ZxiGA_',
+  PP: 'sasukexeros@gmail.com',
+  IBAN: 'DE34 4234 2356 1434',
+  ACCT: 'Catalin Dan',
+  SYM: '€',
+};
+
+// ====================================================
+// PRODUCTS
+// ====================================================
+const PRODS = [
+  { id:1, name:'Noir Mystique', sub:'Dark & Sensual', price:89, size:'100ml EDP', badge:'Bestseller',
+    img:'https://images.unsplash.com/photo-1594938298603-c8148c4b68b4?auto=format&w=600&q=80',
+    img2:'https://images.unsplash.com/photo-1590736969955-71cc94901144?auto=format&w=600&q=80',
+    notes:'Top: Black Pepper · Heart: Rose, Oud · Base: Vetiver, Amber' },
+  { id:2, name:'Velvet Oud', sub:'Rich & Exotic', price:95, size:'100ml EDP', badge:'',
+    img:'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&w=600&q=80',
+    img2:'https://images.unsplash.com/photo-1541643600914-78b084683702?auto=format&w=600&q=80',
+    notes:'Top: Saffron · Heart: Oud, Rose · Base: Sandalwood, Amber' },
+  { id:3, name:'Rose Éternelle', sub:'Floral & Timeless', price:79, size:'100ml EDP', badge:'',
+    img:'https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?auto=format&w=600&q=80',
+    img2:'https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&w=600&q=80',
+    notes:'Top: Bergamot · Heart: Bulgarian Rose, Peony · Base: Musk, Cedar' },
+  { id:4, name:'Amber Secret', sub:'Warm & Mysterious', price:85, size:'100ml EDP', badge:'New',
+    img:'https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&w=600&q=80',
+    img2:'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&w=600&q=80',
+    notes:'Top: Cinnamon · Heart: Amber, Benzoin · Base: Vanilla, Tonka' },
+  { id:5, name:'Silver Dusk', sub:'Fresh & Ethereal', price:75, size:'100ml EDP', badge:'',
+    img:'https://images.unsplash.com/photo-1599824431134-bd157c473de8?auto=format&w=600&q=80',
+    img2:'https://images.unsplash.com/photo-1519677100203-a0e668c92439?auto=format&w=600&q=80',
+    notes:'Top: Sea Salt, Citrus · Heart: Iris · Base: Birch, Vetiver' },
+  { id:6, name:'Gold Elixir', sub:'Opulent & Rare', price:110, size:'100ml EDP', badge:'Limited',
+    img:'https://images.unsplash.com/photo-1587017539504-67cfbddac569?auto=format&w=600&q=80',
+    img2:'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&w=600&q=80',
+    notes:'Top: Gold Saffron · Heart: Oud, Jasmine · Base: Patchouli, Musk' },
+];
+
+// ====================================================
+// STATE
+// ====================================================
+let cart = [];
+let selPmt = 'paypal';
+let curOrder = null;
+
+// ====================================================
+// LOADER
+// ====================================================
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('gone');
+    initReveal();
+  }, 1900);
+});
+
+// ====================================================
+// CURSOR
+// ====================================================
+const $cur = document.getElementById('cur');
+const $curf = document.getElementById('curf');
+let fx=0,fy=0,cx=0,cy=0;
+document.addEventListener('mousemove', e => { cx=e.clientX; cy=e.clientY; $cur.style.cssText=`left:${cx}px;top:${cy}px`; });
+(function animC(){fx+=(cx-fx)*.11;fy+=(cy-fy)*.11;$curf.style.cssText=`left:${fx}px;top:${fy}px`;requestAnimationFrame(animC);})();
+document.querySelectorAll('a,button,.pcard,.popt,.flink,.hero-cta,.bh-btn,.cpaid-btn').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{$cur.style.width='18px';$cur.style.height='18px';$curf.style.width='48px';$curf.style.height='48px';});
+  el.addEventListener('mouseleave',()=>{$cur.style.width='8px';$cur.style.height='8px';$curf.style.width='32px';$curf.style.height='32px';});
+});
+
+// ====================================================
+// NAVBAR SCROLL
+// ====================================================
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('s', window.scrollY > 40);
+});
+
+// ====================================================
+// NAVIGATION
+// ====================================================
+function nav2(pg) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + pg).classList.add('active');
+  window.scrollTo(0,0);
+  closeCart();
+  if (pg === 'shop') renderGrid('sgrid', PRODS);
+  if (pg === 'checkout') renderCheckout();
+}
+
+function navSec(id) {
+  nav2('home');
+  setTimeout(() => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({behavior:'smooth'});
+  }, 80);
+}
+
+// ====================================================
+// RENDER PRODUCT GRID
+// ====================================================
+function renderGrid(containerId, prods) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = prods.map((p,i) => `
+    <div class="pcard" style="animation:fu .6s ${i*.08}s both;">
+      ${p.badge ? `<div class="badge">${p.badge}</div>` : ''}
+      <div class="pimg-w">
+        <img class="img-f" src="${p.img}" alt="${p.name}" loading="lazy">
+        <img class="img-b" src="${p.img2}" alt="${p.name}" loading="lazy">
+        <div class="poverlay">
+          <button class="qadd" onclick="addCart(${p.id})">Add to Bag — ${C.SYM}${p.price}</button>
+        </div>
+      </div>
+      <div class="pinfo">
+        <div class="pname">${p.name}</div>
+        <div class="psub">${p.sub}</div>
+        <div class="pprice">${C.SYM}${p.price} · ${p.size}</div>
+        <div class="pnotes">${p.notes}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderGrid('pgrid', PRODS);
+  updateCart();
+});
+
+// ====================================================
+// CART
+// ====================================================
+function addCart(pid) {
+  const p = PRODS.find(x => x.id === pid);
+  if (!p) return;
+  const ex = cart.find(x => x.id === pid);
+  ex ? ex.qty++ : cart.push({...p, qty:1});
+  updateCart();
+  openCart();
+  const el = document.getElementById('cartCnt');
+  el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
+  toast('Added to Bag', `${p.name} added to your selection.`);
+}
+
+function remCart(pid) { cart = cart.filter(x => x.id !== pid); updateCart(); }
+
+function chgQty(pid, d) {
+  const it = cart.find(x => x.id === pid);
+  if (!it) return;
+  it.qty += d;
+  if (it.qty <= 0) remCart(pid);
+  else updateCart();
+}
+
+function getTotal() { return cart.reduce((s,i) => s + i.price*i.qty, 0); }
+function getTotalItems() { return cart.reduce((s,i) => s + i.qty, 0); }
+
+function updateCart() {
+  const tot = getTotal();
+  document.getElementById('cartCnt').textContent = getTotalItems();
+  document.getElementById('cartTot').textContent = `${C.SYM}${tot.toFixed(2)}`;
+  document.getElementById('chkBtn').disabled = cart.length === 0;
+  const its = document.getElementById('cartIts');
+  if (cart.length === 0) {
+    its.innerHTML = `<div class="cempty"><p>Your selection is empty.</p><button class="hero-cta" onclick="closeCart();nav2('shop');" style="display:inline-flex;">Explore Fragrances →</button></div>`;
+  } else {
+    its.innerHTML = cart.map(it => `
+      <div class="citem">
+        <img src="${it.img}" alt="${it.name}">
+        <div>
+          <div class="cin-name">${it.name}</div>
+          <div class="cin-sz">${it.size}</div>
+          <div class="cin-qty">
+            <button class="qbtn" onclick="chgQty(${it.id},-1)">−</button>
+            <span class="qnum">${it.qty}</span>
+            <button class="qbtn" onclick="chgQty(${it.id},1)">+</button>
+          </div>
+          <button class="rit" onclick="remCart(${it.id})">Remove</button>
+        </div>
+        <div class="cip">${C.SYM}${(it.price*it.qty).toFixed(2)}</div>
+      </div>`).join('');
+  }
+  const amt = `${C.SYM}${tot.toFixed(2)}`;
+  if (document.getElementById('ppamt')) document.getElementById('ppamt').textContent = amt;
+  if (document.getElementById('bkamt')) document.getElementById('bkamt').textContent = amt;
+}
+
+function openCart() { document.getElementById('cartOv').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeCart() { document.getElementById('cartOv').classList.remove('open'); document.body.style.overflow=''; }
+function cartOvClick(e) { if (e.target === document.getElementById('cartOv')) closeCart(); }
+function goCheckout() { if (!cart.length) return; closeCart(); nav2('checkout'); }
+
+// ====================================================
+// CHECKOUT
+// ====================================================
+function renderCheckout() {
+  const tot = getTotal();
+  const amt = `${C.SYM}${tot.toFixed(2)}`;
+  document.getElementById('osum-its').innerHTML = cart.map(it => `
+    <div class="sitem">
+      <img src="${it.img}" alt="${it.name}">
+      <div>
+        <div class="sin-name">${it.name}</div>
+        <div class="sin-sz">${it.size} × ${it.qty}</div>
+        <div class="sin-p">${C.SYM}${(it.price*it.qty).toFixed(2)}</div>
+      </div>
+    </div>`).join('');
+  document.getElementById('osubt').textContent = amt;
+  document.getElementById('ototl').textContent = amt;
+  document.getElementById('ppamt').textContent = amt;
+  document.getElementById('bkamt').textContent = amt;
+}
+
+function selPay(method) {
+  selPmt = method;
+  document.getElementById('popt-paypal').classList.toggle('sel', method==='paypal');
+  document.getElementById('popt-bank').classList.toggle('sel', method==='bank');
+  document.getElementById('ppbox').classList.toggle('vis', method==='paypal');
+  document.getElementById('bkbox').classList.toggle('vis', method==='bank');
+}
+
+// ====================================================
+// REFERENCE NUMBER
+// ====================================================
+function genRef() {
+  const d = new Date().toISOString().slice(0,10).replace(/-/g,'');
+  const r = String(Math.floor(Math.random()*90000)+10000);
+  return `XX-${d}-${r}`;
+}
+
+// ====================================================
+// DISCORD WEBHOOK
+// ====================================================
+async function sendHook(embed) {
+  try {
+    await fetch(C.HOOK, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({embeds:[embed]})
+    });
+  } catch(e) { console.warn('Webhook:', e); }
+}
+
+function buildEmbed(order, type='new') {
+  const items = order.items.map(i=>`• **${i.name}** (${i.size}) × ${i.qty} = ${C.SYM}${(i.price*i.qty).toFixed(2)}`).join('\n');
+  if (type==='new') return {
+    title:'🛍️  NEW ORDER — XX PARFUME',
+    color:0xC9A84C,
+    fields:[
+      {name:'📋 Reference',value:`\`${order.ref}\``,inline:true},
+      {name:'💰 Total',value:`**${C.SYM}${order.total.toFixed(2)}**`,inline:true},
+      {name:'💳 Payment',value:order.pay==='paypal'?'PayPal':'Bank Transfer (SEPA)',inline:true},
+      {name:'👤 Customer',value:`${order.fn} ${order.ln}`,inline:true},
+      {name:'📧 Email',value:order.em,inline:true},
+      {name:'📱 Phone',value:order.ph||'—',inline:true},
+      {name:'📍 Address',value:`${order.adr}\n${order.cty}, ${order.pst}\n${order.cnt}`,inline:false},
+      {name:'🛒 Items',value:items,inline:false},
+      {name:'📝 Notes',value:order.nts||'None',inline:false},
+    ],
+    timestamp:new Date().toISOString(),
+    footer:{text:'XX Parfume — Order System'}
+  };
+  return {
+    title:'✅  PAYMENT CONFIRMED BY CUSTOMER',
+    color:0x2ECC71,
+    description:`Customer **${order.fn} ${order.ln}** has confirmed sending payment.\n⚠️ Please verify and process the order.`,
+    fields:[
+      {name:'📋 Reference',value:`\`${order.ref}\``,inline:true},
+      {name:'💰 Amount',value:`${C.SYM}${order.total.toFixed(2)}`,inline:true},
+      {name:'💳 Method',value:order.pay==='paypal'?'PayPal':'Bank Transfer',inline:true},
+      {name:'📧 Customer Email',value:order.em,inline:false},
+    ],
+    timestamp:new Date().toISOString(),
+    footer:{text:'XX Parfume — Payment System'}
+  };
+}
+
+// ====================================================
+// PLACE ORDER
+// ====================================================
+async function placeOrder() {
+  const fields = [
+    ['fn','First Name'],['ln','Last Name'],['em','Email'],
+    ['adr','Address'],['cty','City'],['pst','Postal Code'],['cnt','Country']
+  ];
+  for (const [id,lbl] of fields) {
+    const v = (document.getElementById(id).value||'').trim();
+    if (!v) { toast('Required Field', `Please enter your ${lbl}.`); document.getElementById(id).focus(); return; }
+  }
+  const em = document.getElementById('em').value.trim();
+  if (!em.includes('@')) { toast('Invalid Email', 'Please enter a valid email address.'); return; }
+  if (!cart.length) { toast('Empty Bag', 'Please add items to your bag first.'); return; }
+
+  const btn = document.querySelector('.por-btn');
+  btn.textContent = 'Processing your order...';
+  btn.disabled = true;
+
+  const ref = genRef();
+  const order = {
+    ref, total:getTotal(), pay:selPmt,
+    fn: document.getElementById('fn').value.trim(),
+    ln: document.getElementById('ln').value.trim(),
+    em, ph: document.getElementById('ph').value.trim(),
+    adr: document.getElementById('adr').value.trim(),
+    cty: document.getElementById('cty').value.trim(),
+    pst: document.getElementById('pst').value.trim(),
+    cnt: document.getElementById('cnt').value,
+    nts: document.getElementById('nts').value.trim(),
+    items:[...cart]
+  };
+  curOrder = order;
+
+  await sendHook(buildEmbed(order, 'new'));
+
+  cart = [];
+  updateCart();
+  showConfirmation(order);
+
+  btn.textContent = 'Place Order → Get Payment Details';
+  btn.disabled = false;
+}
+
+// ====================================================
+// SHOW CONFIRMATION
+// ====================================================
+function showConfirmation(o) {
+  document.getElementById('confRef').textContent = `Reference: ${o.ref}`;
+  document.getElementById('confEmail').textContent = o.em;
+
+  const title = document.getElementById('cpTitle');
+  const body = document.getElementById('cpBody');
+
+  if (o.pay === 'paypal') {
+    title.textContent = '💳 Complete PayPal Payment';
+    body.innerHTML = `
+      <div class="pdrow"><span>PayPal Email:</span><span><strong>${C.PP}</strong></span></div>
+      <div class="pdrow"><span>Amount to Send:</span><span class="amt">${C.SYM}${o.total.toFixed(2)}</span></div>
+      <div class="pdrow"><span>Note / Reference:</span><span><strong>${o.ref}</strong></span></div>
+      <p class="pdnote">Open PayPal, send <strong>${C.SYM}${o.total.toFixed(2)}</strong> to <strong>${C.PP}</strong> and write <strong>${o.ref}</strong> in the payment note. We'll dispatch your order within 24h of confirmation.</p>`;
+  } else {
+    title.textContent = '🏦 Complete Bank Transfer';
+    body.innerHTML = `
+      <div class="pdrow"><span>Account Holder:</span><span>${C.ACCT}</span></div>
+      <div class="pdrow"><span>IBAN:</span><span><strong>${C.IBAN}</strong></span></div>
+      <div class="pdrow"><span>Amount:</span><span class="amt">${C.SYM}${o.total.toFixed(2)}</span></div>
+      <div class="pdrow"><span>Payment Reference:</span><span><strong>${o.ref}</strong></span></div>
+      <p class="pdnote">Transfer exactly <strong>${C.SYM}${o.total.toFixed(2)}</strong> to the above IBAN. You <strong>must</strong> include <strong>${o.ref}</strong> as the payment reference. SEPA takes 1–2 business days.</p>`;
+  }
+
+  nav2('confirmation');
+}
+
+// ====================================================
+// PAYMENT CONFIRMED
+// ====================================================
+async function confirmPaid() {
+  if (!curOrder) return;
+  const btn = document.getElementById('cpBtn');
+  btn.textContent = 'Sending confirmation...';
+  btn.disabled = true;
+  await sendHook(buildEmbed(curOrder, 'paid'));
+  btn.textContent = '✓ Payment Confirmation Sent';
+  toast('Thank You!', 'We\'ll verify your payment and dispatch your order shortly.');
+}
+
+// ====================================================
+// NEWSLETTER
+// ====================================================
+function subNl() {
+  const v = document.getElementById('nlEmail').value;
+  if (!v || !v.includes('@')) { toast('Invalid Email', 'Please enter a valid email.'); return; }
+  document.getElementById('nlEmail').value = '';
+  toast('Subscribed!', 'Welcome to the XX Parfume inner circle.');
+}
+
+// ====================================================
+// TOAST
+// ====================================================
+function toast(title, msg) {
+  const el = document.getElementById('toast');
+  document.getElementById('toast-t').textContent = title;
+  document.getElementById('toast-m').textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove('show'), 3600);
+}
+
+// ====================================================
+// SCROLL REVEAL
+// ====================================================
+function initReveal() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target); } });
+  }, {threshold:0.08});
+  document.querySelectorAll('.rv,.rv2').forEach(el => obs.observe(el));
+}
+</script>
+</body>
+</html>
